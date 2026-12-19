@@ -1,0 +1,7 @@
+{% macro datos(p,obligatorio=true) %}
+<label class="full">Nombres y apellidos<input name="nombre" value="{{p.nombre}}" required autocomplete="name" maxlength="80" minlength="3" placeholder="Nombre completo"></label>
+<div class="duo"><label>Documento<select name="tipo_doc" aria-label="Tipo de documento"><option>DNI</option><option {% if p.tipo_doc=='CE' %}selected{% endif %}>CE</option>{% if not obligatorio %}<option>RUC</option>{% endif %}</select></label>
+<label>Número de documento<input name="dni" value="{{p.dni}}" maxlength="12" {% if obligatorio %}required{% endif %} placeholder="DNI o carné de extranjería"></label></div>
+<label class="full">Dirección completa<input name="domicilio" value="{{p.domicilio}}" minlength="6" maxlength="250" autocomplete="street-address" {% if obligatorio %}required{% endif %} placeholder="Calle, número, urbanización y distrito"></label>
+<label>Celular<input type="tel" name="celular" value="{{p.celular}}" autocomplete="tel" maxlength="22" {% if obligatorio %}required{% endif %} placeholder="9 dígitos"></label>
+{% endmacro %}

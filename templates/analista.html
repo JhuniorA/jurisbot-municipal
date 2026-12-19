@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Panel B2G – JurisBot{% endblock %}
+{% block content %}
+<div id="adminlayout">{% set b2g=true %}{% include 'municipal_nav.html' %}
+<div id="admincontent"><div class="adminbar"><div><div class="kicker">Análisis municipal · Chincha</div><h2>Panel B2G</h2></div><small>{{user.nombre}}</small></div>
+<section id="overview" class="pane"><div class="heading"><h2>Actividad ciudadana</h2><small>Datos anonimizados · Solo lectura</small></div>
+<script src="/static/js/chart-local.js"></script><div class="row g-3 mb-3" id="kpis"><div class="skel" role="status">Cargando indicadores</div></div>
+<div id="alertas" class="mb-3"></div>
+<div class="row g-3">
+  <div class="col-lg-8"><div class="card shadow-sm"><div class="card-body"><h6>Consultas por día (14 días)</h6><canvas id="c1" height="120"></canvas></div></div></div>
+  <div class="col-lg-4"><div class="card shadow-sm"><div class="card-body"><h6>Estado de respuestas</h6><canvas id="c2" height="200"></canvas></div></div></div>
+  <div class="col-lg-6"><div class="card shadow-sm"><div class="card-body"><h6>Normas / trámites más consultados (30 días)</h6><canvas id="c3" height="160"></canvas></div></div></div>
+  <div class="col-lg-6"><div class="card shadow-sm"><div class="card-body"><h6>Últimas preguntas sin respaldo normativo</h6><ul class="small mb-0" id="abst"></ul></div></div></div>
+</div>
+</section></div></div>
+{% endblock %}
+{% block scripts %}{% endblock %}

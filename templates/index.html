@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+<div><div class="kicker"><i></i> Chincha · Orientación ciudadana</div>
+<h1>Tu municipio,<br><em>más cerca.</em></h1>
+<p class="leadcopy">Busca un trámite, consulta una norma o revisa una multa en un solo lugar.</p>
+<form id="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input aria-label="Buscar en la normativa" required minlength="3" maxlength="100" placeholder="Busca trámites o normas"><kbd>/</kbd><button class="primary">Buscar</button></form>
+<div class="examples">Prueba con {% for item in ['Licencias','Multas','TUPA'] %}<button data-term="{{item}}">{{item}}</button>{% endfor %}</div></div>
+<div class="scene">
+<svg aria-hidden="true" viewBox="0 0 480 228" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
+<circle cx="330" cy="99" r="75" fill="#f4d6b9" stroke="none"/>
+<path d="M0 160Q80 105 173 147T326 132T480 143V225H0" fill="#cadde1" stroke="none"/>
+<defs><g id="arch"><path fill="#e1ebed" d="M0 68V24a20 20 0 0 1 40 0v44Z"/><path d="M6 68V24a14 14 0 0 1 28 0v44M20 10v58M6 25h28M6 42h28"/></g>
+<g id="palm"><path d="M0 0Q12 30 8 104h-6Q8 45 0 0" fill="#fff"/><path d="M0 0Q-29-33-54 8Q-25-7 0 0Q-32-6-28 30Q-12 4 0 0Q13-25 46-4Q14-8 0 0Q40 0 33 31Q14 4 0 0Q-2-39-24-32Q-3-8 0 0Z" fill="#8eb4b3"/></g></defs>
+<use href="#palm" x="67" y="98"/><use href="#palm" transform="translate(418 73) scale(-1.2 1.2)"/>
+<path d="M95 206V101H175V77L240 42L305 77V101H385V206Z" fill="#fffdf7"/>
+<path d="M90 101h85v9H90zM305 101h85v9h-85zM168 77l72-40 72 40zM172 82h136v8H172zM240 37V7l25 6-25 7M89 206h302M76 213h328"/>
+<circle cx="240" cy="62" r="9"/><path d="M240 56v6l4 2"/>
+<use href="#arch" x="113" y="132"/><use href="#arch" x="327" y="132"/>
+<use href="#arch" transform="translate(215 115) scale(1.25)"/>
+<path d="M180 90v113m10-113v113m100-113v113m10-113v113M20 206h440M115 119h38m174 0h38"/>
+</svg>
+<a class="chatlink" href="/chat">{{mark()}}<span><b>Habla con JurisBot</b><small>Abrir el chat municipal</small></span>→</a></div>
+</section>
+<section class="pulse"><b><svg viewBox="0 0 28 20"><path d="M0 10h7l4-8 6 16 4-8h7"/></svg>Pulso normativo</b>
+<span class="green"><strong>{{pulse.v}}</strong> {{'ordenanza vigente' if pulse.v==1 else 'ordenanzas vigentes'}}</span><span><strong>{{pulse.d}}</strong> {{'derogada' if pulse.d==1 else 'derogadas'}}</span><span>Corte del corpus · {{meta.corte|fecha_es or 'Sin fecha'}}</span></section>
+<section id="servicios"><div class="sectiontitle"><h2>Servicios ciudadanos</h2><small>Selecciona una opción para empezar</small></div>
+<div class="bento">
+{% for key,title,copy,path in [('quick','Consulta rápida','Pregunta por una norma o trámite sin crear una cuenta.','M3 4h18v13H9l-6 4z M7 9h10M7 13h6'),('ocr','Revisar una multa','Analiza una foto para identificar el código CUIS, el monto y el plazo.','M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6M2 12h20M8 8h8M8 16h6'),('draft','Preparar un escrito','Usa tu expediente para generar un borrador en Word o PDF.','M14 3H4v18h16V9zM14 3v6h6M8 13h8m-8 4h6')] %}
+<button class="tile" data-go="{{key}}"><span class="ico"><svg viewBox="0 0 24 24"><path d="{{path}}"/></svg></span><span class="arrow">↗</span><b>{{title}}</b>{{copy}}</button>
+{% endfor %}</div></section>
+<section id="guias"><div class="sectiontitle"><h2>Guías de trámites</h2><a href="{{tupa_url}}" target="_blank" rel="noopener">TUPA publicado ↗</a></div>
+<div class="guides">{% for n in local.values() %}<details><summary><code>{{n.codigo}}</code><b>{{n.titulo}}</b></summary><p>{{n.texto.split('Fuente:')[0]}}</p><button class="plain" data-chattext="¿Qué requisitos hay para {{n.titulo}}?">Preguntar a JurisBot →</button></details>{% else %}<p>No hay fichas locales activas.</p>{% endfor %}</div></section>
+<section id="normas"><div class="sectiontitle"><h2>Biblioteca de Chincha</h2><code>{{meta.corpus_version}}</code></div>
+<div class="catalog"><div><small>PROCEDIMIENTOS</small><h2>TUPA 2025</h2><p>Consulta la norma modificatoria y los procedimientos publicados por la Municipalidad.</p><a href="{{orden_url}}" target="_blank" rel="noopener">Leer en El Peruano ↗</a></div>
+<div><b>Ordenanzas tributarias de 2026</b><p>Referencias para consulta. Verifica cambios y prórrogas antes de aplicar fechas o importes.</p>
+{% for num,title,description,link in biblioteca %}<a class="source" href="https://www.gob.pe/institucion/munichincha/normas-legales/{{link}}" target="_blank" rel="noopener"><code>{{num}}-2026</code><span><b>{{title}}</b><small>{{description}}</small></span>↗</a>{% endfor %}</div></div></section>
+<section id="faq"><div class="sectiontitle"><h2>Antes de consultar</h2></div>
+<details><summary>¿Cómo sigo una conversación?</summary>Ingresa con una cuenta ciudadana para retomar tus hilos y vincular expedientes. Como invitado, cada pregunta es independiente.</details>
+<details><summary>¿Qué pasa si no hay respaldo?</summary>Busca la ficha oficial o consulta en Mesa de Partes. El asistente solo puede responder con las fuentes activas que encuentre.</details>
+<details><summary>¿Cómo preparo mi escrito?</summary>Ingresa, selecciona Revisar una multa y adjunta una imagen legible. Comprueba el diagnóstico y el destinatario antes de descargar el borrador. La descarga no presenta el recurso.</details></section>
+<dialog id="drawer"><button class="closex" data-close aria-label="Cerrar">×</button><div class="kicker">JurisBot · Chincha</div><h2 id="drawerTitle">Chat con JurisBot</h2>
+<p id="hint"></p><div id="results" aria-live="polite"></div><button class="primary" id="searchChat">Llevar al chat →</button></dialog>
+{% endblock %}

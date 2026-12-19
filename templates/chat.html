@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="space">
+<div class="heading"><div><div class="kicker">Chincha · Consulta sin cuenta</div><h2>Chat con JurisBot</h2></div><button class="plain" id="restart">Nueva consulta</button></div>
+<section class="room">
+<div id="guestlog" class="chat" aria-live="polite"><div class="hello">{{mark()}}<h2>¿En qué puedo orientarte?</h2><p>Elige un trámite o escribe tu pregunta sobre el TUPA de Chincha.</p></div></div>
+{% include "topics.html" %}
+<form id="guestform" class="composer"><input id="question" minlength="3" maxlength="800" placeholder="Pregunta sobre un trámite municipal" aria-label="Tu pregunta" required><button class="primary">Enviar ↑</button></form>
+<small>Hasta {{cuota}} consultas diarias. Cada pregunta es independiente.</small>
+</section>
+<div class="invite"><div><b>¿Quieres continuar con tu caso?</b><p>Con una cuenta puedes guardar el hilo, analizar una multa y preparar un escrito.</p></div><button class="primary" data-go="continue">Continuar con mi cuenta</button></div></div>
+{% endblock %}

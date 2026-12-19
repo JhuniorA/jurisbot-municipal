@@ -1,0 +1,4 @@
+{% extends 'base.html' %}
+{% block content %}<div class="heading"><h2>Vista previa del escrito</h2><a href="/ciudadano">Volver a mi espacio</a></div>
+<div class="tools"><button id="print" class="primary">Imprimir o guardar PDF</button><a class="primary" href="{{url_for('borrador_docx',eid=eid)}}">Descargar Word</a></div>
+<article id="paper">{% include 'hoja.html' %}</article>{% endblock %}

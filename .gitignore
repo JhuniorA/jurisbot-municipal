@@ -1,0 +1,12 @@
+venv/
+.venv/
+.env
+*.db
+*.db-wal
+*.db-shm
+*.db*
+uploads_tmp/
+__pycache__/
+*.pyc
+.idea/
+.vscode/

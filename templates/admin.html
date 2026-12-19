@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Admin normativo – JurisBot{% endblock %}
+{% block content %}
+<div id="adminlayout">
+{% set b2g=false %}{% include 'municipal_nav.html' %}
+<div id="admincontent"><div class="adminbar"><div><div class="kicker">Administración · Chincha</div><h2 id="adminTitle">Resumen</h2></div><small>{{user.nombre}}</small></div>
+<div class="pane" id="overview"><div class="heading"><h2>Actividad del servicio</h2><a class="primary" href="{{url_for('reportes.pagina')}}">Reportes municipales ↗</a><button class="plain" id="refresh">Actualizar ↻</button></div><script src="/static/js/chart-local.js"></script><div class="row g-3 mb-3" id="kpis"><div class="skel" role="status">Cargando indicadores</div></div>
+<div id="alertas" class="mb-3"></div>
+<div class="row g-3">
+  <div class="col-lg-8"><div class="card shadow-sm"><div class="card-body"><h6>Consultas por día (14 días)</h6><canvas id="c1" height="120"></canvas></div></div></div>
+  <div class="col-lg-4"><div class="card shadow-sm"><div class="card-body"><h6>Estado de respuestas</h6><canvas id="c2" height="200"></canvas></div></div></div>
+  <div class="col-lg-6"><div class="card shadow-sm"><div class="card-body"><h6>Normas / trámites más consultados (30 días)</h6><canvas id="c3" height="160"></canvas></div></div></div>
+  <div class="col-lg-6"><div class="card shadow-sm"><div class="card-body"><h6>Últimas preguntas sin respaldo normativo</h6><ul class="small mb-0" id="abst"></ul></div></div></div>
+</div>
+</div><div id="t-norm" class="pane d-none"><p>Comprueba la entidad, publicación y vigencia antes de activar una norma. Retira del corpus vigente los ejemplos de otras jurisdicciones.</p>
+  <div class="d-flex justify-content-between align-items-center mb-2">
+    <span class="small text-muted">Versión del corpus · <code id="cv">—</code> (al cambiar una norma, el caché anterior deja de servirse)</span>
+    <button class="btn btn-sm btn-primary" id="nueva">+ Nueva norma</button>
+  </div>
+  <div class="card mb-3 d-none" id="form-n"><div class="card-body">
+    <input type="hidden" id="n-id">
+    <div class="row g-2">
+      <div class="col-md-3"><input aria-label="Código" id="n-codigo" class="form-control" placeholder="Código (único)" maxlength="60"></div>
+      <div class="col-md-5"><input aria-label="Título" id="n-titulo" class="form-control" placeholder="Título" maxlength="250"></div>
+      <div class="col-md-2"><select aria-label="Categoría" id="n-cat" class="form-select"><option>TUPA</option><option>Ordenanza</option><option>Ley</option><option>Decreto</option><option>Resolución</option><option>Otro</option></select></div>
+      <div class="col-md-2"><select aria-label="Estado" id="n-estado" class="form-select"><option value="vigente">vigente</option><option value="derogada">derogada</option></select></div>
+      <div class="col-12"><input aria-label="Entidad" id="n-entidad" class="form-control" placeholder="Entidad emisora" maxlength="150"></div>
+      <div class="col-12"><textarea aria-label="Texto" id="n-texto" rows="6" class="form-control" placeholder="Texto de la norma / procedimiento"></textarea></div>
+    </div>
+    <div class="mt-2 d-flex gap-2"><button class="btn btn-success" id="n-guardar">Guardar</button><button class="btn btn-outline-secondary" id="n-cancelar">Cancelar</button></div>
+  </div></div>
+  <div class="table-responsive"><table class="table table-sm table-striped align-middle"><thead><tr><th>Código</th><th>Título</th><th>Cat.</th><th>Estado</th><th>Actualizó</th><th></th></tr></thead><tbody id="tb-n"></tbody></table></div>
+</div>
+
+<div id="t-usr" class="pane d-none">
+  <p class="small text-muted">Cuotas por defecto: <span id="defcuotas"></span>. Deja vacío para usar el valor por defecto.</p>
+  <div class="table-responsive"><table class="table table-sm align-middle"><thead><tr><th>Usuario</th><th>Rol</th><th>Hoy</th><th>Cuota consultas</th><th>Cuota OCR</th><th>Estado</th></tr></thead><tbody id="tb-u"></tbody></table></div>
+</div>
+<div id="t-aud" class="pane d-none"><div class="table-responsive"><table class="table table-sm table-striped small"><thead><tr><th>Fecha</th><th>Rol</th><th>Pregunta (anonimizada)</th><th>Estado</th><th>Sin respaldo</th><th>Caché</th><th>Normas</th><th>ms</th><th>corpus_version</th></tr></thead><tbody id="tb-a"></tbody></table></div></div>
+<div id="t-ev" class="pane d-none"><div class="table-responsive"><table class="table table-sm table-striped small"><thead><tr><th>Fecha</th><th>Tipo</th><th>Usuario</th><th>IP (hash)</th><th>Detalle</th></tr></thead><tbody id="tb-e"></tbody></table></div></div>
+</div></div>
+{% endblock %}
+

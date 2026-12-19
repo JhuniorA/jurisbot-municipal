@@ -1,0 +1,16 @@
+{% from 'ficha.html' import datos %}
+<section class="accessbox">
+<div class="accessintro">{{mark()}}<div><div class="kicker">JurisBot · Chincha</div><h2 id="accessTitle">Bienvenido</h2><span id="accessHelp">Ingresa para retomar tus consultas y escritos.</span></div></div>
+<div class="authnav"><button id="loginTab" aria-pressed="true"><svg class="lineicon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 10h18v11H3zM7 10V7a5 5 0 0 1 10 0v3M12 14v3"/></svg>Ingresar</button><button id="switch" aria-pressed="false"><svg class="lineicon" aria-hidden="true" viewBox="0 0 24 24"><path d="M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM4 21v-2q0-5 8-5t8 5v2"/></svg>Crear cuenta</button></div>
+<p id="pending"></p>
+<form id="access" method="post" action="/login">
+<input type="hidden" name="csrf_token" value="{{csrf_token()}}">
+<fieldset id="registration" class="personaldata" disabled hidden>{{datos({})}}</fieldset>
+<label>Correo electrónico<input name="email" type="email" autocomplete="username" required maxlength="120" placeholder="nombre@correo.pe"></label>
+{% macro clave(label,name,id,button,auto) %}<div class="passwordfield"><label>{{label}}<input id="{{id}}" name="{{name}}" type="password" autocomplete="{{auto}}" required maxlength="128"></label>
+<button id="{{button}}" class="eyeButton" type="button" aria-controls="{{id}}" aria-pressed="false" data-field="{{label}}" aria-label="Mostrar {{label|lower}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="M3 3l18 18"/></svg></button></div>{% endmacro %}
+{{clave('Contraseña','password','authSecret','reveal','current-password')}}
+<fieldset id="confirmFields" hidden disabled>{{clave('Repite la contraseña','confirmar','authRepeat','revealRepeat','new-password')}}
+<label class="consent"><input type="checkbox" name="acepto_privacidad" required> Acepto la <button type="button" class="plain" data-info>política de privacidad</button> del piloto y el uso de mis datos para completar escritos.</label></fieldset>
+<p role="alert"></p><button class="primary">Ingresar</button></form>
+<small>Pruebas en red local · Usa datos ficticios mientras el acceso sea por HTTP.</small></section>

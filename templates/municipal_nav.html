@@ -1,0 +1,29 @@
+<aside id="adminmenu" aria-label="Navegación municipal">
+<button type="button" id="hamburger" aria-controls="tabs" aria-expanded="true" aria-label="Contraer menú"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg><span>Panel municipal</span></button>
+<ul id="tabs">
+{% for key,label,icon in [
+('overview','Resumen','M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z'),
+('t-norm','Normativas','M5 3h15v18H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM3 17h17M8 7h8M8 11h6'),
+('t-usr','Usuarios y cuotas','M15 21v-2a5 5 0 0 0-5-5H7a5 5 0 0 0-5 5v2M12 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM16 4a4 4 0 0 1 0 7M18 14q4 1 4 7'),
+('t-aud','Auditoría','M12 21H4V3h12v5M8 7h4M8 11h3M20 15a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM19 18l3 3'),
+('t-ev','Eventos de seguridad','M12 2 3 6v5q0 7 9 11 9-4 9-11V6ZM8 12l3 3 5-6'),
+('','Panel B2G','M3 3v18h18M8 16v-5m5 5V5m5 11V8')] %}
+{% if user.rol=='admin_normativo' or not key %}
+{% set selected=(b2g and not key) or (not personal and not b2g and key=='overview') %}
+<li><a class="nav-link{{' active' if selected}}" title="{{label}}" aria-label="{{label}}" {% if selected %}aria-current="page"{% endif %}
+{% if key %}{% if not b2g and not personal %}data-t="{{key}}"{% endif %} href="/admin#{{key}}"{% else %}href="/analista"{% endif %}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="{{icon}}"/></svg><span>{{label}}</span></a></li>
+{% endif %}
+{% endfor %}
+{% if user.rol=='admin_normativo' %}
+<li><a class="nav-link reportNav{{' active' if reports}}" href="{{url_for('reportes.pagina')}}" title="Reportes municipales" aria-label="Reportes municipales" {% if reports %}aria-current="page"{% endif %}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h10l5 5v15H5ZM14 2v6h6M9 18v-4m3 4v-7m4 7v-5"/></svg><span>Reportes municipales</span></a></li>
+{% for target,label,icon in [('consulta','Chat con JurisBot','M3 4h18v13H9l-6 4ZM7 9h10M7 13h6'),('escritos','Mis expedientes','M2 6h7l2 2h11v12H2ZM2 11h20'),('editor','Crear escrito','M5 3h9l5 5v13H5zM14 3v6h5M8 13h8M8 17h6')] %}
+<li><a class="nav-link" title="{{label}}" aria-label="{{label}}" data-personal="{{target}}" href="/ciudadano#{{target}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="{{icon}}"/></svg><span>{{label}}</span></a></li>
+{% endfor %}
+{% endif %}
+{% if user.rol=='analista_municipal' %}
+{% for target,label,icon in [('kpis','Indicadores','M4 19V9h4v10zm6 0V4h4v15zm6 0v-7h4v7z'),('alertas','Alertas','M12 3L2 20h20ZM12 9v5m0 2v1'),('abst','Sin respaldo','M3 4h18v13H9l-6 4ZM8 9h8m-8 4h5')] %}
+<li><a class="nav-link" href="#{{target}}" aria-label="{{label}}" title="{{label}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="{{icon}}"/></svg><span>{{label}}</span></a></li>
+{% endfor %}
+{% endif %}
+</ul><div class="railfoot"><i></i><span>{{'Administración' if user.rol=='admin_normativo' else 'Solo lectura'}}<small>Chincha · Perú</small></span></div></aside>
+

@@ -1,0 +1,3 @@
+<div class="chips topics" aria-label="Preguntas disponibles">
+{% for title,question in [('Multas','¿Cómo pido reconsideración de una multa administrativa?'),('Licencias','¿Qué necesito para una licencia de funcionamiento de riesgo bajo?'),('Cambio de giro','¿Cómo cambio el giro de mi negocio?'),('Información pública','¿Cómo solicito información pública?')] %}<button type="button" data-prompt="{{question}}">{{title}}</button>{% endfor %}
+</div>

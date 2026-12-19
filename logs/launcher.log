@@ -1,0 +1,105 @@
+[19:58:24] 192.168.1.6 - - [18/Dec/2026 19:58:24] "GET / HTTP/1.1" 200 -
+[19:58:24] 192.168.1.6 - - [18/Dec/2026 19:58:24] "GET / HTTP/1.1" 200 -
+[19:58:24] 192.168.1.6 - - [18/Dec/2026 19:58:24] "GET /static/css/bootstrap-local.css HTTP/1.1" 304 -
+[19:58:24] 192.168.1.6 - - [18/Dec/2026 19:58:24] "GET /static/css/portal.css?v=chincha11 HTTP/1.1" 304 -
+[19:58:24] 192.168.1.6 - - [18/Dec/2026 19:58:24] "GET /static/css/solicitud.css?v=13 HTTP/1.1" 304 -
+[19:58:24] 192.168.1.6 - - [18/Dec/2026 19:58:24] "GET /static/img/escudo-chincha.png HTTP/1.1" 304 -
+[19:58:24] 192.168.1.6 - - [18/Dec/2026 19:58:24] "GET /static/css/bootstrap-local.css HTTP/1.1" 304 -
+[19:58:24] 192.168.1.6 - - [18/Dec/2026 19:58:24] "GET /static/css/portal.css?v=chincha11 HTTP/1.1" 304 -
+[19:58:24] 192.168.1.6 - - [18/Dec/2026 19:58:24] "GET /static/css/solicitud.css?v=13 HTTP/1.1" 304 -
+[19:58:32] 192.168.1.6 - - [18/Dec/2026 19:58:32] "GET /static/js/hojas.js?v=11 HTTP/1.1" 304 -
+[19:58:32] 192.168.1.6 - - [18/Dec/2026 19:58:32] "GET /static/js/portal.js?v=13 HTTP/1.1" 304 -
+[19:58:42] Deteniendo el servidor…
+[19:58:59] PRAGMA integrity_check: ok
+[20:05:26] Panel de control iniciado.
+[20:05:31] Iniciando Flask en 0.0.0.0:5001.
+[20:05:33]  * Serving Flask app 'app'
+[20:05:33]  * Debug mode: off
+[20:05:33] WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+[20:05:33]  * Running on all addresses (0.0.0.0)
+[20:05:33]  * Running on http://127.0.0.1:5001
+[20:05:33]  * Running on http://192.168.1.7:5001
+[20:05:33] Press CTRL+C to quit
+[20:05:33] Flask disponible en http://127.0.0.1:5001
+[20:08:13] 127.0.0.1 - - [18/Dec/2026 20:08:13] "GET / HTTP/1.1" 200 -
+[20:09:06] 192.168.1.6 - - [18/Dec/2026 20:09:06] "GET /chat HTTP/1.1" 200 -
+[20:09:06] 192.168.1.6 - - [18/Dec/2026 20:09:06] "GET /static/js/hojas.js?v=11 HTTP/1.1" 200 -
+[20:09:06] 192.168.1.6 - - [18/Dec/2026 20:09:06] "GET /static/css/solicitud.css?v=13 HTTP/1.1" 304 -
+[20:09:06] 192.168.1.6 - - [18/Dec/2026 20:09:06] "GET /static/js/documentos.js?v=2 HTTP/1.1" 200 -
+[20:09:06] 192.168.1.6 - - [18/Dec/2026 20:09:06] "GET /static/css/portal.css?v=chincha11 HTTP/1.1" 304 -
+[20:09:06] 192.168.1.6 - - [18/Dec/2026 20:09:06] "GET /static/css/bootstrap-local.css HTTP/1.1" 304 -
+[20:09:06] 192.168.1.6 - - [18/Dec/2026 20:09:06] "GET /static/js/portal.js?v=13 HTTP/1.1" 304 -
+[20:09:06] 192.168.1.6 - - [18/Dec/2026 20:09:06] "GET /static/img/escudo-chincha.png HTTP/1.1" 304 -
+[20:09:07] 192.168.1.6 - - [18/Dec/2026 20:09:07] "GET /static/img/escudo-chincha.png HTTP/1.1" 304 -
+[20:09:41] 192.168.1.6 - - [18/Dec/2026 20:09:41] "POST /api/auth/registro HTTP/1.1" 201 -
+[20:09:41] 192.168.1.6 - - [18/Dec/2026 20:09:41] "GET /ciudadano HTTP/1.1" 200 -
+[20:09:41] 192.168.1.6 - - [18/Dec/2026 20:09:41] "GET /static/css/bootstrap-local.css HTTP/1.1" 304 -
+[20:09:41] 192.168.1.6 - - [18/Dec/2026 20:09:41] "GET /static/css/portal.css?v=chincha11 HTTP/1.1" 304 -
+[20:09:41] 192.168.1.6 - - [18/Dec/2026 20:09:41] "GET /static/js/documentos.js?v=2 HTTP/1.1" 304 -
+[20:09:41] 192.168.1.6 - - [18/Dec/2026 20:09:41] "GET /static/css/solicitud.css?v=13 HTTP/1.1" 304 -
+[20:09:41] 192.168.1.6 - - [18/Dec/2026 20:09:41] "GET /static/img/escudo-chincha.png HTTP/1.1" 304 -
+[20:09:41] 192.168.1.6 - - [18/Dec/2026 20:09:41] "GET /static/js/portal.js?v=13 HTTP/1.1" 304 -
+[20:09:41] 192.168.1.6 - - [18/Dec/2026 20:09:41] "GET /static/js/hojas.js?v=11 HTTP/1.1" 304 -
+[20:09:41] 192.168.1.6 - - [18/Dec/2026 20:09:41] "GET /api/ciudadano/plazos HTTP/1.1" 200 -
+[20:09:41] 192.168.1.6 - - [18/Dec/2026 20:09:41] "GET /api/ciudadano/cuotas HTTP/1.1" 200 -
+[20:09:41] 192.168.1.6 - - [18/Dec/2026 20:09:41] "GET /api/ciudadano/conversaciones HTTP/1.1" 200 -
+[20:09:41] 192.168.1.6 - - [18/Dec/2026 20:09:41] "GET /api/ciudadano/expedientes HTTP/1.1" 200 -
+[20:09:47] 192.168.1.6 - - [18/Dec/2026 20:09:47] "GET /ciudadano HTTP/1.1" 200 -
+[20:09:47] 192.168.1.6 - - [18/Dec/2026 20:09:47] "GET /static/css/bootstrap-local.css HTTP/1.1" 200 -
+[20:09:47] 192.168.1.6 - - [18/Dec/2026 20:09:47] "GET /static/css/portal.css?v=chincha11 HTTP/1.1" 200 -
+[20:09:47] 192.168.1.6 - - [18/Dec/2026 20:09:47] "GET /static/js/documentos.js?v=2 HTTP/1.1" 200 -
+[20:09:47] 192.168.1.6 - - [18/Dec/2026 20:09:47] "GET /static/css/solicitud.css?v=13 HTTP/1.1" 200 -
+[20:09:47] 192.168.1.6 - - [18/Dec/2026 20:09:47] "GET /static/js/hojas.js?v=11 HTTP/1.1" 200 -
+[20:09:47] 192.168.1.6 - - [18/Dec/2026 20:09:47] "GET /static/js/portal.js?v=13 HTTP/1.1" 200 -
+[20:09:47] 192.168.1.6 - - [18/Dec/2026 20:09:47] "GET /static/img/escudo-chincha.png HTTP/1.1" 200 -
+[20:09:47] 192.168.1.6 - - [18/Dec/2026 20:09:47] "GET /api/ciudadano/conversaciones HTTP/1.1" 200 -
+[20:09:47] 192.168.1.6 - - [18/Dec/2026 20:09:47] "GET /api/ciudadano/cuotas HTTP/1.1" 200 -
+[20:09:47] 192.168.1.6 - - [18/Dec/2026 20:09:47] "GET /api/ciudadano/expedientes HTTP/1.1" 200 -
+[20:09:47] 192.168.1.6 - - [18/Dec/2026 20:09:47] "GET /api/ciudadano/plazos HTTP/1.1" 200 -
+[20:09:56] 192.168.1.6 - - [18/Dec/2026 20:09:56] "GET /ciudadano HTTP/1.1" 200 -
+[20:09:56] 192.168.1.6 - - [18/Dec/2026 20:09:56] "GET /static/css/bootstrap-local.css HTTP/1.1" 200 -
+[20:09:56] 192.168.1.6 - - [18/Dec/2026 20:09:56] "GET /static/css/portal.css?v=chincha11 HTTP/1.1" 200 -
+[20:09:56] 192.168.1.6 - - [18/Dec/2026 20:09:56] "GET /static/js/portal.js?v=13 HTTP/1.1" 200 -
+[20:09:56] 192.168.1.6 - - [18/Dec/2026 20:09:56] "GET /static/js/documentos.js?v=2 HTTP/1.1" 200 -
+[20:09:56] 192.168.1.6 - - [18/Dec/2026 20:09:56] "GET /static/js/hojas.js?v=11 HTTP/1.1" 200 -
+[20:09:56] 192.168.1.6 - - [18/Dec/2026 20:09:56] "GET /static/css/solicitud.css?v=13 HTTP/1.1" 200 -
+[20:09:57] 192.168.1.6 - - [18/Dec/2026 20:09:57] "GET /api/ciudadano/plazos HTTP/1.1" 200 -
+[20:09:57] 192.168.1.6 - - [18/Dec/2026 20:09:57] "GET /api/ciudadano/conversaciones HTTP/1.1" 200 -
+[20:09:57] 192.168.1.6 - - [18/Dec/2026 20:09:57] "GET /api/ciudadano/cuotas HTTP/1.1" 200 -
+[20:09:57] 192.168.1.6 - - [18/Dec/2026 20:09:57] "GET /api/ciudadano/expedientes HTTP/1.1" 200 -
+[20:10:00] 192.168.1.6 - - [18/Dec/2026 20:10:00] "GET /ciudadano HTTP/1.1" 200 -
+[20:10:00] 192.168.1.6 - - [18/Dec/2026 20:10:00] "GET /static/css/bootstrap-local.css HTTP/1.1" 200 -
+[20:10:00] 192.168.1.6 - - [18/Dec/2026 20:10:00] "GET /static/css/portal.css?v=chincha11 HTTP/1.1" 200 -
+[20:10:00] 192.168.1.6 - - [18/Dec/2026 20:10:00] "GET /static/js/hojas.js?v=11 HTTP/1.1" 200 -
+[20:10:00] 192.168.1.6 - - [18/Dec/2026 20:10:00] "GET /static/js/documentos.js?v=2 HTTP/1.1" 200 -
+[20:10:00] 192.168.1.6 - - [18/Dec/2026 20:10:00] "GET /static/css/solicitud.css?v=13 HTTP/1.1" 200 -
+[20:10:00] 192.168.1.6 - - [18/Dec/2026 20:10:00] "GET /static/js/portal.js?v=13 HTTP/1.1" 200 -
+[20:10:00] 192.168.1.6 - - [18/Dec/2026 20:10:00] "GET /static/img/escudo-chincha.png HTTP/1.1" 200 -
+[20:10:00] 192.168.1.6 - - [18/Dec/2026 20:10:00] "GET /api/ciudadano/plazos HTTP/1.1" 200 -
+[20:10:00] 192.168.1.6 - - [18/Dec/2026 20:10:00] "GET /api/ciudadano/expedientes HTTP/1.1" 200 -
+[20:10:00] 192.168.1.6 - - [18/Dec/2026 20:10:00] "GET /api/ciudadano/cuotas HTTP/1.1" 200 -
+[20:10:00] 192.168.1.6 - - [18/Dec/2026 20:10:00] "GET /api/ciudadano/conversaciones HTTP/1.1" 200 -
+[20:10:19] 192.168.1.6 - - [18/Dec/2026 20:10:19] "POST /api/ciudadano/ocr HTTP/1.1" 422 -
+[20:10:46] El servidor finalizó con código 4294967295.
+[20:11:46] Panel de control iniciado.
+[20:11:46] Iniciando Waitress en 127.0.0.1:5001.
+[20:11:48] INFO:waitress:Serving on http://127.0.0.1:5001
+[20:11:48] Waitress disponible en http://127.0.0.1:5001
+[20:11:48] Deteniendo el servidor…
+[20:11:49] El proceso del servidor terminó (código 1).
+[20:12:25] Panel de control iniciado.
+[20:12:26] Iniciando Waitress en 0.0.0.0:5001.
+[20:12:27] INFO:waitress:Serving on http://0.0.0.0:5001
+[20:12:28] Waitress disponible en http://127.0.0.1:5001
+[20:14:06] Panel de control iniciado.
+[20:14:19] Iniciando Waitress en 0.0.0.0:5001.
+[20:14:20] INFO:waitress:Serving on http://0.0.0.0:5001
+[20:14:21] Waitress disponible en http://127.0.0.1:5001
+[20:22:41] Panel de control iniciado.
+[20:29:33] Panel de control iniciado.
+[20:33:21] Deteniendo el servidor…
+[21:08:28] Panel de control iniciado.
+[21:08:33] Iniciando Waitress en 0.0.0.0:5001.
+[21:08:36] INFO:waitress:Serving on http://0.0.0.0:5001
+[21:08:36] Waitress disponible en http://127.0.0.1:5001
+[21:08:38] Deteniendo el servidor…

@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+{% block content %}
+{% from 'ficha.html' import datos %}
+{% set personal=user.rol=='admin_normativo' %}
+{% if personal %}<div id="adminlayout">{% include 'municipal_nav.html' %}<div id="admincontent">{% endif %}
+<div class="heading personal"><div><div class="kicker">Chincha · Mi espacio</div><h2>Hola, <span id="greeting">{{user.nombre.split()[0]}}</span></h2></div><button class="identity" data-view="perfil">{{user.nombre[0]|upper}} · Mi perfil</button></div>
+<button id="backhome" class="plain" data-view="inicio" hidden>← Volver al resumen</button>
+<section data-space="inicio">
+<div class="homegrid">
+<div class="welcome"><div class="kicker">Orientación municipal</div><h2>¿Qué necesitas hoy?</h2><p>Consulta un trámite o retoma tu última conversación.</p><button data-view="consulta">Abrir JurisBot →</button><svg aria-hidden="true" viewBox="0 0 180 160" fill="none" stroke="currentColor" stroke-width="3"><circle cx="98" cy="80" r="72"/><path d="M28 58 98 20l70 38H28zm8 9h124M48 75v50m25-50v50m25-50v50m25-50v50m25-50v50M32 131h132m-139 9h146"/><circle cx="98" cy="44" r="6"/></svg></div>
+<button class="actionbox" data-view="escritos"><span>↗</span><b>Expedientes y plazos</b><small id="expcount">Mis documentos</small><p>Analiza una multa o revisa tus fechas.</p></button>
+<button class="actionbox" data-view="editor"><span>＋</span><b>Preparar un escrito</b><small>Word · PDF</small><p>Redacta, revisa y descarga tu solicitud.</p></button>
+</div>
+<div class="overviewgrid"><div id="homeHistory"></div><div><article class="room"><div class="heading"><h6>Próximos plazos</h6><button class="plain" data-view="escritos">Ver todos</button></div><div id="dates"></div></article><article class="room mt-3"><h6>Mi actividad de hoy</h6><div id="daily"></div></article></div></div>
+</section>
+<div id="historyPanel" class="room"><div class="heading"><h2>Mis conversaciones</h2><button class="plain" id="fresh">＋ Nuevo chat</button></div><input type="search" class="form-control" id="findChat" placeholder="Buscar en mi historial" aria-label="Buscar conversación"><div id="convs" class="list-group"></div><small id="historyNote"></small></div>
+<section hidden data-space="consulta" id="workspace"><div id="sideHistory"></div><div class="room" id="talk"><div class="heading"><strong>JurisBot · Orientación municipal</strong><button class="plain" id="nuevo">＋ Nueva conversación</button></div>
+<div class="ctx-bar" id="ctx-bar" aria-label="Contexto activo de la conversación">
+        <span class="ctx-chip" id="ctx-hilo">Nuevo hilo</span>
+        <span class="ctx-chip" title="Versión del corpus normativo vigente">Normativa <code id="ctx-cv">{{ meta.corpus_version }}</code></span>
+        <span class="ctx-chip" title="Fecha de la última actualización de normas vigentes">Corte: <b>{{ meta.corte|fecha_es or '—' }}</b></span>
+      </div>
+      <div id="ctx" class="alert alert-info py-1 small d-none"></div>
+      <div id="pend-aviso" class="alert alert-success py-2 small d-none" role="status"></div>
+      <div id="chat" class="chat mb-3" aria-live="polite"></div>
+      {% include "topics.html" %}<form id="f" class="composer">
+        <input id="q" aria-label="Pregunta" minlength="3" maxlength="800" placeholder="Pregunta o repregunta (ej: ¿y si ya venció el plazo?)" required>
+        <button class="btn btn-primary" id="btn">Enviar</button>
+      </form>
+<button class="plain mt-3" id="fromChat">Preparar un escrito →</button></div></section>
+<section hidden data-space="escritos"><div class="heading"><h2>Expedientes y plazos</h2><button class="primary" data-view="editor">＋ Crear escrito</button></div>
+<div class="guides"><div class="card shadow-sm mb-3" id="card-ocr"><div class="card-body">
+      <h6>Analizar multa o notificación</h6>
+      <p class="small text-muted">Revisa que se lean los datos. La foto se enviará a Gemini solo al pulsar Analizar documento.</p>
+<form id="fo" data-limit="{{max_mb}}">
+<div class="photoActions"><button type="button" id="takePhoto">Tomar foto</button><button type="button" id="pickPhoto">Elegir imagen</button></div>
+<input hidden type="file" id="img" accept="image/jpeg,image/png,image/webp">
+<input hidden type="file" id="camera" accept="image/*" capture="environment">
+<small>JPG, PNG o WebP · Hasta {{max_mb}} MB</small>
+<p id="photoStatus" role="status"></p>
+<figure id="photoBox" hidden><button type="button" id="zoomPhoto" aria-label="Ampliar imagen"><img id="photoPreview" alt="Vista previa del documento"></button>
+<figcaption><button type="button" class="plain" id="expandPhoto">Ampliar</button><button type="button" class="plain" id="removePhoto">Quitar imagen</button></figcaption></figure>
+<button class="btn btn-success w-100" id="bo" disabled>Analizar documento</button>
+<dialog id="photoDialog"><button type="button" class="closex" data-close aria-label="Cerrar">×</button><img id="fullPhoto" alt="Documento ampliado"></dialog></form>
+      <div id="diag" class="small mt-2"></div>
+    </div></div>
+    <div class="card shadow-sm" id="card-exps"><div class="card-body">
+      <h6>Mis expedientes y plazos</h6>
+      <p class="small">Selecciona un expediente para preparar el escrito y revisar los datos.</p><div id="exps" class="small"></div>
+    </div></div>
+</div>
+</section>
+<section hidden data-space="editor" class="space writer">
+<div class="kicker">Generar documentos · Borrador editable</div>
+<div class="writer-grid">
+<form id="letter" class="room editor-form">
+<div class="heading"><h2>Preparar escrito</h2><button type="reset" class="plain">Limpiar formulario</button></div>
+<p>Elige un trámite y una variante para cargar un borrador. Los cambios de tipo o variante reemplazan los textos redactados; puedes restaurar la plantilla base en cualquier momento.</p>
+<div class="formgrid"><label>Tipo de documento<select name="tipo" class="form-select">
+<option value="Escrito de Descargo de Multa">Escrito de Descargo de Multa</option>
+<option value="Recurso de Reconsideración">Recurso de Reconsideración</option>
+<option value="Solicitud de Licencia - FUT">Solicitud de Licencia - FUT</option>
+<option value="Reclamo por Cobro Indebido">Reclamo por Cobro Indebido</option>
+<option value="Solicitud de Fraccionamiento de Multa">Solicitud de Fraccionamiento de Multa</option>
+</select></label><label>Caso común / variante<select id="documentVariant" class="form-select"></select></label></div>
+<div class="template-actions"><button type="button" class="plain" id="restoreText">Restaurar texto base</button><span id="templateStatus" role="status"></span></div>
+<div id="caseHint" class="deadline" aria-live="polite"></div>
+<div class="formgrid"><label>Fecha<input type="date" name="fecha" required></label><label>Referencia o expediente<input name="ref" maxlength="140" placeholder="N.° de expediente"></label></div>
+<input type="hidden" name="eid">
+<label>Entidad<input name="entidad" required maxlength="200" value="MUNICIPALIDAD PROVINCIAL DE CHINCHA"></label>
+<label>Autoridad destinataria<input name="autoridad" required maxlength="100" value="SEÑOR ALCALDE"></label>
+<label>Sumilla / asunto<input name="asunto" maxlength="180" required></label>
+<h6>Datos del administrado</h6><p class="small">Puedes modificar estos datos para este escrito sin cambiar tu perfil.</p>
+<div class="personaldata">{{datos(perfil,false)}}<label>Correo<input type="email" name="email" value="{{user.email}}" maxlength="120"></label></div>
+<div class="formgrid location-fields"><label>Provincia<input name="provincia" maxlength="100" value="Chincha"></label><label>Departamento<input name="departamento" maxlength="100" value="Ica"></label></div>
+<label>I. Fundamentos de hecho<textarea name="hechos" rows="5" maxlength="6000" required></textarea></label>
+<label>II. Fundamentos de derecho<textarea name="derecho" rows="6" maxlength="6000" required></textarea></label>
+<label>III. Petitorio<textarea name="pedido" rows="4" maxlength="3500" required></textarea></label>
+<fieldset class="adjuntos"><legend>Documentos anexos</legend>
+<p>Marca solo los documentos que acompañarán tu solicitud. Esta lista no adjunta archivos.</p>
+<div>{% for item in ['Copia del documento de identidad','Copia de la notificación','Comprobante de pago','Fotografías','Carta poder','Copia de la resolución'] %}<label><input type="checkbox" name="comunes" value="{{item}}">{{item}}</label>{% endfor %}</div>
+<label>Otros anexos<textarea name="anexos" maxlength="1500" rows="3" placeholder="Un documento por línea"></textarea></label></fieldset>
+<p id="docError" role="alert"></p><button type="submit" class="primary">Revisar vista previa →</button>
+</form>
+<aside class="preview-column" aria-label="Vista previa del documento">
+<div class="preview-options">
+<label>Diseño de hoja<select id="documentDesign" class="form-select">
+<option value="classic">Clásico Notarial / Escrito Formal</option>
+<option value="institutional">Clásico Institucional</option>
+<option value="modern">Moderno Sobrio</option>
+<option value="compact">Compacto TUPA</option>
+</select></label>
+<label class="clean-option"><input id="cleanPrint" type="checkbox"> Modo impresión limpia</label>
+</div>
+<div class="preview-tools">
+<button type="button" class="primary" id="copyLetter">Copiar texto</button>
+<button type="button" class="primary" id="saveWord">Descargar Word</button>
+<button type="button" class="primary" id="printLetter">Imprimir / Guardar PDF</button>
+</div>
+<p id="previewStatus" role="status" aria-live="polite"></p>
+<div class="preview-stage"><article id="paper" hidden aria-label="Vista previa A4"></article></div>
+</aside>
+</div>
+</section>
+<section hidden data-space="perfil" class="room space"><div class="kicker">Mi perfil · {{'Administrador' if personal else 'Ciudadano'}}</div><h2 id="profileName">{{user.nombre}}</h2><p>{{user.email}}</p>
+<form id="profileForm"><div class="personaldata">{{datos(perfil)}}</div>
+<small>Los cambios se usarán en tus próximos escritos. Usa datos ficticios en la red HTTP de pruebas.</small>
+<p id="profileStatus" role="status">{{perfil.error}}</p><button class="primary" {{'disabled' if perfil.error}}><svg class="lineicon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Guardar perfil</button></form><hr><h6>Uso diario</h6><div id="cuotas"></div><hr><button class="plain" data-view="inicio">Ver mis conversaciones →</button></section>
+{% if personal %}</div></div>{% endif %}
+{% endblock %}
+

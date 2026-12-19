@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block title %}Reportes municipales · Chincha{% endblock %}
+{% block head %}{% if printed %}<style>@page{size:A4 landscape;margin:12mm;@bottom-right{content:"Pág. " counter(page) " / " counter(pages);font:8pt Arial}}</style>{% endif %}{% endblock %}{% block content %}
+{% if printed %}
+<article id="paper" class="reportPrint">
+<div class="reportTitle">{{mark()}}<div><b>Municipalidad Provincial de Chincha</b><h2>{{printed.title}}</h2></div><button id="print" class="primary no-print">Imprimir informe</button></div>
+<p>Del {{printed.filters.desde}} al {{printed.filters.hasta}} · Corte {{printed.cutoff}} · <code>{{printed.version}}</code></p>
+<p>Estado {{printed.filters.estado or 'Todos'}} · Área {{printed.filters.area or 'Todas'}} · Usuario {{printed.filters.usuario or 'Todos'}} · Rol {{printed.filters.rol or 'Todos'}}</p>
+<div class="reportMetrics">{% for label,value in printed.kpis %}<div>{{label}}<strong>{{value}}</strong></div>{% endfor %}</div>
+<p>{{printed.note}} · {{printed.total}} filas</p>
+<table><thead><tr>{% for col in printed.headers %}<th>{{col}}</th>{% endfor %}</tr></thead>
+<tbody>{% for row in printed.rows %}<tr>{% for cell in row %}<td>{{cell}}</td>{% endfor %}</tr>{% endfor %}</tbody></table>
+</article>
+{% else %}
+{% set personal=true %}{% set reports=true %}
+<div id="adminlayout">{% include 'municipal_nav.html' %}<div id="admincontent">
+<div class="adminbar"><div><div class="kicker">Administración · Chincha</div><h2>Reportes municipales</h2></div><small>Solo administración</small></div>
+<div id="reports" data-admin="{{user.id}}">
+<form class="reportCard" id="filters">
+<div class="reportHead"><h6>Filtros del informe</h6><div class="reportActions"><select id="presets" aria-label="Filtros frecuentes"><option value="">Filtros frecuentes</option></select><button id="saveFilter" class="plain" type="button">☆ Guardar</button><button type="button" class="plain" id="forget" hidden>Eliminar</button></div></div>
+<div class="reportFields">
+<label>Tipo de reporte<select name="tipo">{% for k,v in titulos.items() %}<option value="{{k}}">{{v}}</option>{% endfor %}</select></label>
+<label>Desde<input name="desde" type="date" value="{{initial.desde}}" required></label>
+<label>Hasta<input name="hasta" type="date" value="{{initial.hasta}}" required></label>
+<label>Estado<select name="estado"><option value="">Todos</option></select></label>
+<label>Área, gerencia o entidad<input name="area" list="areas" maxlength="200" placeholder="Todas"><datalist id="areas"></datalist></label>
+<label>Solicitante o usuario<select name="usuario"><option value="">Todos</option>{% for u in usuarios %}<option value="{{u.id}}">{{u.nombre}} · #{{u.id}}</option>{% endfor %}</select></label>
+<label>Rol<select name="rol"><option value="">Todos</option>{% for k,v in roles.items() %}<option value="{{k}}">{{v}}</option>{% endfor %}</select></label>
+<div class="reportActions"><button class="plain" type="reset">Limpiar</button><button class="primary">Aplicar filtros</button></div>
+</div><small id="filterStatus" role="status"></small>
+</form>
+<div id="reportWait" hidden><div class="skel">Preparando indicadores</div><div class="skel"></div></div>
+<p id="reportError" role="alert"></p>
+<section id="previewReport" hidden>
+<div class="reportHead"><div><h2 id="reportName"></h2><small id="cutoff"></small></div>
+<div class="reportActions">{% for fmt,label in [('print','Imprimir'),('pdf','PDF'),('xlsx','Excel'),('csv','CSV'),('json','JSON')] %}<button type="button" data-format="{{fmt}}">{{label}}</button>{% endfor %}</div></div>
+<div id="metrics" class="reportMetrics"></div>
+<div class="reportCard"><div class="reportHead"><h6 id="plotTitle"></h6><code id="reportVersion"></code></div>
+<div class="plot"><canvas id="reportPlot" role="img" aria-label="Distribución del informe"></canvas></div><p id="reportNote"></p></div>
+<div class="reportCard"><div class="reportHead"><h6 id="rowCount"></h6><div class="reportActions"><button id="prevPage" aria-label="Anterior">←</button><span id="pageInfo"></span><button id="nextPage" aria-label="Siguiente">→</button></div></div>
+<div class="table-responsive"><table class="table table-sm"><thead id="reportCols"></thead><tbody id="reportRows"></tbody></table></div><p id="reportEmpty" hidden>No hay registros con estos filtros.</p></div>
+</section></div></div></div>
+<script src="/static/js/chart-local.js"></script>
+{% endif %}
+{% endblock %}

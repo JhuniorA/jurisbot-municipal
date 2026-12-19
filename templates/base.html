@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="csrf-token" content="{{ csrf_token() }}">
+<link rel="icon" type="image/png" href="/static/img/escudo-chincha.png">
+<title>{% block title %}JurisBot Municipal · Chincha{% endblock %}</title>
+<link rel="stylesheet" href="/static/css/bootstrap-local.css">
+<link rel="stylesheet" href="{{url_for('static',filename='css/portal.css')}}?v=chincha11">
+<link rel="stylesheet" href="/static/css/solicitud.css?v=13">{% block head %}{% endblock %}
+</head>
+<body data-role="{{user.rol if user else 'invitado'}}" class="{{'sheet' if doc is defined else ''}}">
+{% macro mark() %}<img class="mark" src="/static/img/escudo-chincha.png" alt="Escudo de Chincha" width="40" height="64">{% endmacro %}
+<header><nav class="wrap">
+<a class="brand" href="/">{{mark()}}<span>JurisBot Municipal<small>Municipalidad Provincial de Chincha</small></span></a>
+<div class="links"><a href="/chat">Chat con JurisBot</a><a href="/#servicios">Servicios</a><a href="/#normas">Normativa</a></div>
+{% if user %}<a class="primary" href="{{panel_url}}">Mi panel</a><form action="/logout" method="post"><input type="hidden" name="csrf_token" value="{{csrf_token()}}"><button class="plain">Salir</button></form>
+{% else %}<button class="primary" data-go="login">Ingresar <span>↗</span></button>{% endif %}
+</nav></header>
+<main class="wrap">
+{% for cat,msg in get_flashed_messages(with_categories=true) %}<p class="alert alert-{{cat}}">{{msg}}</p>{% endfor %}
+<div hidden id="failure" role="alert"></div>
+{% block content %}{% endblock %}
+</main>
+{% if request.endpoint=='index' %}<button id="launcher" data-go="quick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v13H10l-6 4Z M8 9h8M8 13h5"/></svg> Abrir chat</button>{% endif %}
+<footer class="wrap"><span>JurisBot Municipal · Piloto de orientación ciudadana</span><button class="plain" data-info>Privacidad y condiciones</button></footer>
+<dialog id="info"><button class="closex" aria-label="Cerrar" data-close>×</button><h2>Privacidad y condiciones</h2><p>Este piloto no es un canal oficial ni sustituye asesoría legal. Verifica normas y plazos en Mesa de Partes. Las consultas y los análisis tienen límites diarios.</p>
+<p>Se guardan nombre, correo, DNI o CE, celular, domicilio, historial, diagnósticos y plazos para orientarte y generar borradores. El perfil completa los escritos. Puedes editarlo en Mi perfil. Los datos adicionales se cifran en la base local. Las estadísticas se anonimizan. Google Gemini puede procesar consultas e imágenes. El servidor elimina las fotos temporales tras el análisis. Evita datos sensibles.</p>
+<p>Para acceso, rectificación, cancelación u oposición, contacta al operador del piloto. Ley N.° 29733. Política provisional pendiente de validación institucional.</p></dialog>
+{% if not user and request.endpoint!='login' %}
+<dialog id="auth" aria-labelledby="accessTitle"><button class="closex" data-close aria-label="Cerrar">×</button>{% include 'access.html' %}</dialog>
+{% endif %}
+
+<script src="/static/js/hojas.js?v=11"></script>
+<script src="{{url_for('static',filename='js/documentos.js')}}?v=2"></script>
+<script src="{{url_for('static',filename='js/portal.js')}}?v=13"></script>
+{% block scripts %}{% endblock %}
+</body></html>
+

@@ -1,0 +1,33 @@
+{% macro icon(name) %}{% set paths={
+'user':'M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM4 21v-2q0-5 8-5t8 5v2',
+'id':'M2 5h20v14H2zM10 10a2 2 0 1 1-4 0 2 2 0 1 1 4 0ZM5 16q3-5 6 0M14 10h5m-5 4h4',
+'pin':'M19 10q0 5-7 12Q5 15 5 10a7 7 0 1 1 14 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z',
+'phone':'M4 3h5l2 5-3 3q2 4 6 5l3-3 5 2v5C12 24 0 10 4 3Z',
+'file':'M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 4h6',
+'scale':'M12 3v18M4 7l8-2 8 2M8 21h8M5 7l-4 9h8L5 7Zm14 0-4 9h8l-4-9ZM1 16q4 5 8 0m6 0q4 5 8 0',
+'clip':'M20 11 11 20A6 6 0 0 1 3 12L13 2a4 4 0 0 1 6 6L9 18a2 2 0 0 1-3-3l9-9',
+'hall':'M2 8l10-6 10 6H2Zm3 3v7m5-7v7m4-7v7m5-7v7M2 21h20',
+'date':'M3 5h18v16H3zM7 3v4m10-4v4M3 10h18M7 14h3m4 0h3'} %}
+<svg aria-hidden="true" viewBox="0 0 24 24"><path d="{{paths[name]}}"/></svg>{% endmacro %}
+<div class="leaf"><div class="flow">
+<div class="letterhead">
+<div class="mast"><img src="/static/img/escudo-chincha.png" width="39" height="67" alt="Escudo de Chincha"><b>{{doc.municipio}}</b><time>{{icon('date')}}{{doc.fecha}}</time></div>
+<h2>{{doc.titulo}}</h2><div class="subtitle">{{doc.subtitulo}}</div>
+</div>
+<div class="twins">
+<div class="keybox">
+<h4>{{icon('file')}}Sumilla</h4><p>{{doc.asunto}}</p>
+<h4>{{icon('hall')}}Destinatario</h4><p class="destination">{{doc.destino}}</p>
+{% if doc.referencia %}<div class="ref">Ref. {{doc.referencia}}</div>{% endif %}
+</div>
+<dl>{% for key,label,value in doc.persona %}<div>{{icon(key)}}<dt>{{label}}:</dt><dd>{{value}}</dd></div>{% endfor %}</dl>
+</div>
+<p class="intro">{{doc.intro}}</p>
+{% for key,title,value in doc.secciones %}
+<section class="part"><h3>{{icon(key)}}{{title}}</h3>
+{% if key=='clip' %}{% if value %}<ul>{% for item in value %}<li>{{item}}</li>{% endfor %}</ul>{% else %}<p>Sin anexos declarados.</p>{% endif %}
+{% else %}<p>{{value}}</p>{% endif %}</section>
+{% endfor %}
+<div class="closing"><p><strong>POR TANTO:</strong> Solicito a usted acceder a lo peticionado por ser de justicia.</p>
+<div class="signoff"><b>Firma del Solicitante</b><span>{{doc.nombre}}</span><span>{{doc.identidad}}</span></div></div>
+</div><div class="footline"><span>{{doc.pie}}</span><b>Pág. 1 de 1</b></div></div>
