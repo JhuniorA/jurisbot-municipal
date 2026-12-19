@@ -580,7 +580,7 @@ try {
         }
         exit 3
     }
-    $connections = @(Get-NetTCPConnection -LocalPort 5001 -State Listen -ErrorAction Stop)
+    $connections = @(Get-NetTCPConnection -LocalPort 5001 -State Listen -ErrorAction SilentlyContinue)
     $owners = $connections | Select-Object -ExpandProperty OwningProcess -Unique
     foreach ($processId in $owners) {
         $process = Get-CimInstance Win32_Process -Filter "ProcessId = $processId" -ErrorAction Stop
@@ -600,7 +600,7 @@ try {
         }
     }
     Start-Sleep -Milliseconds 1200
-    $remaining = @(Get-NetTCPConnection -LocalPort 5001 -State Listen -ErrorAction Stop)
+    $remaining = @(Get-NetTCPConnection -LocalPort 5001 -State Listen -ErrorAction SilentlyContinue)
     if ($remaining.Count -gt 0) {
         foreach ($owner in ($remaining | Select-Object -ExpandProperty OwningProcess -Unique)) {
             Write-Output "El puerto 5001 todavía está ocupado por PID $owner."
